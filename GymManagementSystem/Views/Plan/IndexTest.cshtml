@@ -1,0 +1,63 @@
+﻿@using GymManagementSystem.Entities
+@* controller bind data into  *@
+ @model IEnumerable<Plan>  
+
+@{
+    string PageTitle = "Route Academy";
+    int pageNumber = 10;
+    List<int> numbers = [1, 2, 3, 4, 5];
+    int age = 21;
+}
+
+<html>
+    <head>
+            <title> @PageTitle </title>
+        <body>
+            <h1>Welcome To Our Page</h1>
+            <p> Page: @pageNumber</p>
+
+            <p>Implicit Expression, Wrong Way of Page: @pageNumber + 1</p> 
+            <p>Explicit Right Way of Page: @(pageNumber+1) 1</p> 
+
+        @if (age >= 21)
+                {
+                <p> You are An Adult</p>
+                }
+                else
+                {
+                <p> You are Under 21</p>
+                }
+
+                <ul>
+                    @foreach(int number in numbers)
+                    {
+                        <li> Number: @number </li>
+                    }
+                </ul>
+                  <ul>
+                    @foreach (var plan in Model)
+                    {
+                        <li>@plan.Name -- @plan.Price </li>
+                    }
+                  </ul>  
+
+                  <a href="/Home/Index">Home</a>  
+
+                    <!--using Tag Helpers --> 
+                  
+                  <a asp-controller="Home" asp-action="Index">Go To Home</a> 
+                   <a asp-controller="Product" asp-action="Details" asp-route-id="5">Details of Product 5</a>
+                   
+                   <!-- Environment Tag Helpers -->
+                   <environment include="Development">
+                   <p>Run Code in Development</p>
+                   </environment>
+
+                   <environment exclude="Development">
+                       <p>Run Code In Production</p>
+                   </environment>
+
+
+        </body>
+    </head>
+</html>
