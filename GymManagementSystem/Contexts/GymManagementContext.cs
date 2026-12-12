@@ -15,9 +15,15 @@ namespace GymManagementSystem.Contexts
         public DbSet<Trainer> Trainers { get; set; }
         #endregion
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        ////HARDCODED
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    optionsBuilder.UseSqlServer("Server=.;Database=GymManagementSystemDb;Trusted_Connection=True;TrustServerCertificate=True;");
+        //}
+
+        public GymManagementContext(DbContextOptions<GymManagementContext> options) : base(options) 
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymManagementSystemDb;Trusted_Connection=True;TrustServerCertificate=True;");
+            
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
