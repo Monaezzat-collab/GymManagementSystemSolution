@@ -1,4 +1,5 @@
 using GymManagementSystem.Contexts;
+using GymManagementSystem.IRepositories;
 using GymManagementSystem.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
@@ -17,6 +18,8 @@ namespace GymManagementSystem
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             //Now you don't need to modify (depends on substractions & single resposibility)
             builder.Services.AddKeyedScoped<IPlanRepository,MockPlanRepository>("Mock");
+
+            builder.Services.AddScoped<IMembershipRepository,MembershipRepository>();
             //AddDbContext >> scoped
             builder.Services.AddDbContext<GymManagementContext>(options =>
             {

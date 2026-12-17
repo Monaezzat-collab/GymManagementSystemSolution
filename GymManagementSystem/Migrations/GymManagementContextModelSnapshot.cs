@@ -172,6 +172,52 @@ namespace GymManagementSystem.Migrations
                         {
                             t.HasCheckConstraint("PlanDurationDays", "DurationDays between 1 and 365");
                         });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Access to gym floor and basic equipment during standard hours.",
+                            DurationDays = 30,
+                            IsActive = true,
+                            Name = 1,
+                            Price = 300m,
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Gym access plus group classes and locker usage.",
+                            DurationDays = 90,
+                            IsActive = true,
+                            Name = 2,
+                            Price = 800m,
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Full access including classes, sauna, and personal trainer sessions.",
+                            DurationDays = 180,
+                            IsActive = true,
+                            Name = 2,
+                            Price = 1500m,
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            CreatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Unlimited all-inclusive access with priority booking and private training.",
+                            DurationDays = 365,
+                            IsActive = true,
+                            Name = 1,
+                            Price = 2800m,
+                            UpdatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("GymManagementSystem.Entities.Session", b =>
